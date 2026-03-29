@@ -1,75 +1,40 @@
-# Nuxt Minimal Starter
+# TP4 - Nuxt API & MySQL (Bières Favorites)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Ce projet est une application Nuxt démontrant l'utilisation d'un back-end intégré communiquant avec une base de données MySQL.
 
-## Setup
 
-Make sure to install dependencies:
+---
+
+## Utilisation du projet
+
+### 1. Lancer la base de données (Docker)
+Assurez-vous d'avoir Docker installé. Lancez MySQL avec les identifiants requis par le TP :
 
 ```bash
-# npm
+docker run -d --name mysql-td4 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=movies -p 3307:3306 mysql:8.0
+```
+*(Note : Nous utilisons le port **3307** pour éviter les conflits si vous avez déjà un MySQL local).*
+
+### 2. Initialiser les tables
+Une fois le conteneur lancé, créez les tables nécessaires dans la base de données :
+
+```bash
+npx tsx init_db.ts
+```
+
+*Attendez quelques secondes avant de lancer cette commande, le temps que la bd soit prête.*
+
+### 3. Lancer l'application Nuxt
+Installez les dépendances puis lancez le serveur de développement :
+
+```bash
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+---
 
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Architecture
+- `server/api/` : Contient les routes d'API (GET, POST, DELETE).
+- `app/app.vue` : Interface utilisateur simple et épurée.
+- `init_db.ts` : Script utilitaire pour créer les tables.
